@@ -33,7 +33,7 @@ Locally the chat uses its built-in offline answers, because the AI binding only 
 2. **Workers & Pages → Create → Pages → Connect to Git**, then pick this repository.
 3. Build settings: framework preset **None**, build command `npm run build`, output directory `dist`.
 4. Deploy. The site goes live at `https://<project-name>.pages.dev`, with HTTPS automatically.
-5. Turn on the chat: **Settings → Bindings → Add → Workers AI**, variable name `AI`, then redeploy. The free plan gives 10,000 AI "neurons" a day and stops at the limit, so it can't run up a bill.
+5. The chat's Workers AI binding (`AI`) is already declared in `wrangler.toml`, so Pages picks it up on deploy with nothing to click. The free plan gives 10,000 AI "neurons" a day and stops at the limit, so it can't run up a bill.
 6. Optional: **Web Analytics** (free, cookieless) from the project's Metrics tab.
 
 Every push to `main` redeploys automatically, and pull requests get their own preview URL.
