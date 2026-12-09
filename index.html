@@ -1,0 +1,120 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Prabudh Raghuram · Data & Business Analyst</title>
+<meta name="description" content="Prabudh Raghuram, Data & Business Analyst in London. MSc FinTech (Distinction), ex-Colt Data Analyst. SQL, Python, Power BI, Azure and Databricks projects, explorable as a 3D data city.">
+<meta property="og:title" content="Prabudh Raghuram · Data & Business Analyst">
+<meta property="og:description" content="Explore my projects as a 3D data city, then follow my journey from Bengaluru to London.">
+<meta name="theme-color" content="#0a0f18">
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+</head>
+<body>
+<a class="skip" href="#projects">Skip to projects</a>
+
+<header class="top">
+  <a class="brand" href="#top">Prabudh Raghuram</a>
+  <nav aria-label="Sections">
+    <a href="#projects">Projects</a>
+    <a href="#journey">Journey</a>
+    <a href="#skills">Skills</a>
+    <a href="#contact">Contact</a>
+  </nav>
+</header>
+
+<main id="top">
+  <section class="hero" aria-labelledby="hero-title">
+    <canvas id="city" aria-label="3D city of Prabudh's projects. Each tower is a project; its height shows the size of the result."></canvas>
+    <div id="city-labels" class="labels"></div>
+    <div class="hero-copy">
+      <p class="eyebrow"><span class="dot"></span> Open to work · London</p>
+      <h1 id="hero-title">I turn messy data into decisions.</h1>
+      <p class="lede">Data &amp; Business Analyst. MSc FinTech with Distinction, 1.5 years at Colt automating billing across three EU regions. Every glowing rooftop is a project: click one to explore it.</p>
+      <div class="cta">
+        <button class="btn primary" id="tour" type="button">Take the city tour</button>
+        <button class="btn" data-open-chat type="button">Ask me anything</button>
+        <a class="btn ghost" href="https://www.linkedin.com/in/prabudh-raghuram/" rel="noopener">LinkedIn</a>
+      </div>
+      <p class="hint">Drag sideways to orbit · click a rooftop</p>
+    </div>
+    <aside id="detail" class="detail" hidden aria-live="polite">
+      <button class="x" id="detail-close" type="button" aria-label="Close project details">×</button>
+      <p class="kicker" id="d-kicker"></p>
+      <h2 id="d-title"></h2>
+      <p class="metric" id="d-metric"></p>
+      <p id="d-body"></p>
+      <div class="tags" id="d-tags"></div>
+      <a id="d-link" class="link" rel="noopener" hidden>View the repository →</a>
+    </aside>
+    <noscript><p class="noscript">The 3D city needs JavaScript. All projects are listed below.</p></noscript>
+  </section>
+
+  <section id="projects" class="band" aria-labelledby="projects-title">
+    <div class="wrap">
+      <h2 id="projects-title">Projects, with the numbers that matter</h2>
+      <p class="sub">The same projects as the city, in a list. “Show in city” flies the camera to its tower.</p>
+      <div class="grid" id="project-list"></div>
+    </div>
+  </section>
+
+  <section id="journey" class="band journey" aria-labelledby="journey-title">
+    <div class="wrap journey-grid">
+      <div class="globe-box">
+        <canvas id="globe" aria-label="3D globe showing the route Bengaluru, Awaji Island, London"></canvas>
+        <div id="globe-labels" class="labels"></div>
+      </div>
+      <div>
+        <h2 id="journey-title">From Bengaluru to London</h2>
+        <p class="sub">Pick a chapter and the globe turns to where it happened.</p>
+        <ol class="chapters" id="chapters"></ol>
+        <button class="btn" id="play" type="button">Play the journey</button>
+      </div>
+    </div>
+  </section>
+
+  <section id="skills" class="band" aria-labelledby="skills-title">
+    <div class="wrap">
+      <h2 id="skills-title">Toolkit</h2>
+      <div class="skills" id="skill-list"></div>
+      <h3>Certifications</h3>
+      <ul class="certs" id="cert-list"></ul>
+    </div>
+  </section>
+
+  <section id="contact" class="band contact" aria-labelledby="contact-title">
+    <div class="wrap">
+      <h2 id="contact-title">Hiring a data or business analyst?</h2>
+      <p class="sub">I reply within a day. Email is quickest.</p>
+      <div class="contact-row">
+        <a class="btn primary" id="mail" href="#">Email me</a>
+        <a class="btn" href="https://www.linkedin.com/in/prabudh-raghuram/" rel="noopener">LinkedIn</a>
+        <a class="btn" href="https://github.com/Prabudh28" rel="noopener">GitHub</a>
+        <button class="btn ghost" data-open-chat type="button">Ask the chat</button>
+      </div>
+      <p class="mail-text" id="mail-text"></p>
+    </div>
+  </section>
+</main>
+
+<footer class="foot"><div class="wrap">© <span id="year"></span> Prabudh Raghuram · Built with Three.js, hosted on Cloudflare Pages · No tracking cookies</div></footer>
+
+<button class="chat-btn" data-open-chat type="button" aria-expanded="false" aria-controls="chat">Ask Prabudh</button>
+<section id="chat" class="chat" hidden aria-label="Ask Prabudh">
+  <div class="chat-head">
+    <h2>Ask Prabudh</h2>
+    <button class="x" id="chat-close" type="button" aria-label="Close chat">×</button>
+  </div>
+  <p class="chat-note">An AI assistant that answers only from my CV and projects. For anything else, email me.</p>
+  <div id="msgs" class="msgs" aria-live="polite"></div>
+  <div id="sugs" class="sugs"></div>
+  <form id="ask" class="ask">
+    <label for="ask-input" class="sr">Your question</label>
+    <input id="ask-input" maxlength="300" autocomplete="off" placeholder="Ask about skills, projects or availability">
+    <button class="btn primary" type="submit">Ask</button>
+  </form>
+</section>
+
+<script type="module" src="/src/main.js"></script>
+</body>
+</html>

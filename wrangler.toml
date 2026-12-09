@@ -1,0 +1,7 @@
+name = "prabudh-portfolio"
+compatibility_date = "2026-11-01"
+pages_build_output_dir = "dist"
+
+# Workers AI for the "Ask Prabudh" chat (free daily allowance, stops at the limit, no bill).
+[ai]
+binding = "AI"
