@@ -71,10 +71,12 @@ export async function onRequestPost({ request, env }) {
 
   try {
     const out = await env.AI.run(MODEL, { messages, max_tokens: 220, temperature: 0.3 });
-    const answer = String(out?.response || '').trim();
-    if (!answer) throw new Error('empty');
+    const raw = out?.response ?? out?.choices?.[0]?.message?.content ?? out?.result?.response ?? '';
+    const answer = String(typeof raw === 'string' ? raw : JSON.stringify(raw)).trim();
+    if (!answer) throw new Error('empty answer: ' + JSON.stringify(out).slice(0, 300));
     return json({ answer, source: 'my CV and project write-ups' });
-  } catch {
+  } catch (err) {
+    console.error('chat ai error', err?.message || err);
     // Daily free allowance used up or model error: the browser falls back to the offline answers.
     return json({ error: 'ai unavailable' }, 503);
   }
