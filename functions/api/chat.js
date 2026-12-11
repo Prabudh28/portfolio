@@ -2,7 +2,7 @@
 // Answers questions about Prabudh using Workers AI, grounded ONLY in the profile below.
 // Needs a Workers AI binding named "AI" (see README). No API keys live in this repo or the browser.
 
-const MODEL = '@cf/meta/llama-3.1-8b-instruct';
+const MODEL = '@cf/meta/llama-3.1-8b-instruct-fp8';
 const MAX_Q = 300;
 const LIMIT = 12;            // questions per visitor...
 const WINDOW_MS = 10 * 60e3; // ...per 10 minutes (best effort, per edge instance)
