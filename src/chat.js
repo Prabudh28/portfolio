@@ -34,8 +34,11 @@ export function initChat() {
     const pending = say('Thinking…', 'b');
     let res;
     try {
-      const r = await fetch('/api/chat', { method: 'POST', headers: { 'content-type': 'application/json' }, body: JSON.stringify({ question: q, history: history.slice(-4) }) });
-      if (!r.ok) throw new Error(String(r.status));
+      const r = await fetch('/api/chat', {
+        method: 'POST', credentials: 'omit', headers: { 'content-type': 'application/json' },
+        body: JSON.stringify({ question: q, history: history.slice(-4).map((h) => ({ q: h.q })) }),
+      });
+      if (!r.ok && r.status !== 429) throw new Error(String(r.status));
       res = await r.json();
       if (!res || typeof res.answer !== 'string') throw new Error('bad response');
     } catch { res = offline(q); }
